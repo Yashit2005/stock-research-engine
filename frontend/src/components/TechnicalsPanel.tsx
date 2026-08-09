@@ -52,7 +52,7 @@ export function TechnicalsPanel({ technicals }: { technicals: TechnicalsResult }
               }}
               labelStyle={{ color: "rgba(255,255,255,0.5)" }}
               itemStyle={{ color: "#fff" }}
-              formatter={(v: number) => [`$${v.toFixed(2)}`, "Close"]}
+              formatter={(v) => [`$${Number(v).toFixed(2)}`, "Close"]}
             />
             <Area
               type="monotone"

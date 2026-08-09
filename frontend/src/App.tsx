@@ -1,10 +1,11 @@
 import { AgentBoard } from "./components/AgentBoard";
+import { DemoBanner } from "./components/DemoBanner";
 import { Header } from "./components/Header";
 import { NewsFeed } from "./components/NewsFeed";
 import { TechnicalsPanel } from "./components/TechnicalsPanel";
 import { TickerForm } from "./components/TickerForm";
 import { VerdictCard } from "./components/VerdictCard";
-import { useAnalysis } from "./useAnalysis";
+import { DEMO_MODE, useAnalysis } from "./useAnalysis";
 
 function App() {
   const { agents, result, error, isRunning, run } = useAnalysis();
@@ -12,6 +13,7 @@ function App() {
 
   return (
     <div className="bg-grid min-h-screen bg-[#0a0a0f] text-white">
+      {DEMO_MODE && <DemoBanner />}
       <div className="mx-auto max-w-5xl px-4 pb-24 sm:px-6">
         <Header />
 

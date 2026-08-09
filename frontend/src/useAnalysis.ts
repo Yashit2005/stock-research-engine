@@ -1,7 +1,9 @@
 import { useCallback, useRef, useState } from "react";
+import { runMockAnalysis } from "./mock";
 import type { AgentEvent, AgentName, AgentState, AnalysisResult } from "./types";
 
 const WS_BASE = import.meta.env.VITE_API_WS_URL ?? "ws://127.0.0.1:8000";
+export const DEMO_MODE = import.meta.env.VITE_DEMO_MODE === "true";
 
 const initialAgents: Record<AgentName, AgentState> = {
   news: { status: "pending", message: "Waiting to start" },
@@ -25,6 +27,22 @@ export function useAnalysis() {
     setResult(null);
     setError(null);
     setIsRunning(true);
+
+    if (DEMO_MODE) {
+      const upper = ticker.trim().toUpperCase();
+      runMockAnalysis(upper, (agent, status, message) => {
+        setAgents((prev) => ({ ...prev, [agent]: { status, message } }));
+      })
+        .then((res) => {
+          setResult(res);
+          setIsRunning(false);
+        })
+        .catch(() => {
+          setError("Something went wrong generating the demo analysis.");
+          setIsRunning(false);
+        });
+      return;
+    }
 
     const ws = new WebSocket(`${WS_BASE}/ws/analyze/${encodeURIComponent(ticker.trim().toUpperCase())}`);
     wsRef.current = ws;
