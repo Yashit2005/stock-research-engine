@@ -5,6 +5,11 @@ lightweight agents run concurrently, and a supervisor agent synthesizes their
 signals into a single BUY / HOLD / SELL verdict with a confidence score and
 plain-language rationale.
 
+**Live demo:** https://yashit2005.github.io/stock-research-engine/ *(static,
+runs a simulated agent pipeline with generated data — GitHub Pages can't host
+the Python backend; clone the repo and run it locally for live analysis on
+real market data, see below)*
+
 ## Architecture
 
 ```
